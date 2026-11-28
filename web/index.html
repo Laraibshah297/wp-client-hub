@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WP Client Hub v2.0 — Branded WordPress Client Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --accent: #3157d5; --bg: #f8fafc; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .hero { max-width: 1180px; margin: 0 auto; padding: 56px 20px 32px; text-align: center; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: #e0e7ff; color: #3157d5; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .hero h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.04em; margin: 16px 0 12px; line-height: 1.1; }
+    .hero p { max-width: 660px; margin: 0 auto 24px; color: var(--muted); font-size: 17px; }
+    .controls { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 12px rgba(15,23,42,.04); }
+    .controls label { font-size: 13px; font-weight: 600; }
+    .docs-section { max-width: 1180px; margin: 48px auto; padding: 0 20px 64px; }
+    .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 24px; }
+    .doc-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .doc-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .doc-card p { margin: 0; color: var(--muted); font-size: 14px; }
+  </style>
+  <link rel="stylesheet" href="/public/css/dashboard.css" />
+</head>
+<body>
+  <section class="hero">
+    <span class="badge">WP CLIENT HUB v2.0.0 • OPEN SOURCE WORDPRESS PLUGIN</span>
+    <h1>A calm, branded client portal<br/>native to WordPress.</h1>
+    <p>Zero SaaS bloat. Least-privilege Client role, Light/Dark mode, live guide search, and 1-click care-plan diagnostics. Try the interactive dashboard below.</p>
+    <div class="controls">
+      <label for="accentPicker">Live Brand Accent:</label>
+      <input type="color" id="accentPicker" value="#3157d5" />
+    </div>
+  </section>
+
+  <!-- Interactive Plugin Dashboard Preview -->
+  <div class="wpc-hub" id="demoHub" style="--wpc-accent:#3157d5">
+    <header class="wpc-hub-header">
+      <div class="wpc-hub-brand">
+        <div>
+          <p class="wpc-hub-eyebrow">ACME DIGITAL AGENCY</p>
+          <h1>Client Hub</h1>
+        </div>
+      </div>
+      <div class="wpc-hub-header-actions">
+        <button type="button" class="wpc-hub-theme-toggle" aria-pressed="false" title="Toggle dark mode">
+          <span aria-hidden="true">◐</span>
+          <span>Theme</span>
+        </button>
+        <a class="wpc-hub-site-link" href="#docs"><span>View Docs</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main class="wpc-hub-grid">
+      <section class="wpc-hub-card wpc-hub-welcome">
+        <div class="wpc-hub-welcome-copy">
+          <p class="wpc-hub-eyebrow">Welcome back, Sarah</p>
+          <h2>Your website command center</h2>
+          <div><p>Everything you need to manage your site, review recent updates, and reach our team in one place.</p></div>
+        </div>
+        <div class="wpc-hub-welcome-site"><span class="wpc-hub-site-dot" aria-hidden="true"></span><span>Production Site</span></div>
+      </section>
+
+      <section class="wpc-hub-card wpc-hub-overview">
+        <div class="wpc-hub-card-heading">
+          <div><p class="wpc-hub-section-label">AT A GLANCE</p><h2>Website overview</h2></div>
+          <span class="wpc-hub-section-mark" aria-hidden="true">01</span>
+        </div>
+        <div class="wpc-hub-stats">
+          <div class="wpc-hub-stat"><strong>14</strong><span>Pages</span></div>
+          <div class="wpc-hub-stat"><strong>38</strong><span>Blog posts</span></div>
+          <div class="wpc-hub-stat"><strong>126</strong><span>Products</span></div>
+          <div class="wpc-hub-stat"><strong>412</strong><span>Orders</span></div>
+        </div>
+        <p class="wpc-hub-site-url">https://client-website.com/</p>
+      </section>
+
+      <section class="wpc-hub-card wpc-hub-quick-links">
+        <div class="wpc-hub-card-heading">
+          <div><p class="wpc-hub-section-label">YOUR TOOLKIT</p><h2>Quick links</h2></div>
+          <span class="wpc-hub-section-mark" aria-hidden="true">02</span>
+        </div>
+        <div class="wpc-hub-links">
+          <a class="wpc-hub-link" href="#"><span class="wpc-hub-link-icon">📄</span><span><strong>Edit Pages</strong><small>Update landing & about pages</small></span><span class="wpc-hub-link-arrow">→</span></a>
+          <a class="wpc-hub-link" href="#"><span class="wpc-hub-link-icon">✍️</span><span><strong>Write a Post</strong><small>Publish news & articles</small></span><span class="wpc-hub-link-arrow">→</span></a>
+          <a class="wpc-hub-link" href="#"><span class="wpc-hub-link-icon">🛍️</span><span><strong>Products</strong><small>Manage WooCommerce catalog</small></span><span class="wpc-hub-link-arrow">→</span></a>
+          <a class="wpc-hub-link" href="#"><span class="wpc-hub-link-icon">📊</span><span><strong>Analytics</strong><small>View monthly traffic report</small></span><span class="wpc-hub-link-arrow">→</span></a>
+        </div>
+      </section>
+
+      <section class="wpc-hub-card wpc-hub-guides-card">
+        <div class="wpc-hub-card-heading">
+          <div><p class="wpc-hub-section-label">HELPFUL RESOURCES</p><h2>Website guides</h2></div>
+          <span class="wpc-hub-section-mark" aria-hidden="true">03</span>
+        </div>
+        <div class="wpc-hub-guide-search-wrap">
+          <input type="search" class="wpc-hub-guide-search" placeholder="Search guides (e.g. SEO, images, blog)..." />
+        </div>
+        <div class="wpc-hub-guides">
+          <details class="wpc-hub-guide"><summary>How to publish a new blog post</summary><p>Go to Quick Links → Write a Post, add your title and featured image, then click Publish.</p></details>
+          <details class="wpc-hub-guide"><summary>Optimizing images before upload</summary><p>Keep images under 200KB and use WebP or JPEG format for fastest page load.</p></details>
+          <details class="wpc-hub-guide"><summary>Updating SEO titles & meta descriptions</summary><p>Scroll below the page editor to customize how your page appears on Google.</p></details>
+        </div>
+        <p class="wpc-hub-empty wpc-hub-guides-empty-search" style="display:none;">No guides match your search.</p>
+      </section>
+
+      <section class="wpc-hub-card wpc-hub-activity">
+        <div class="wpc-hub-card-heading">
+          <div><p class="wpc-hub-section-label">LATEST CHANGES</p><h2>Recently updated</h2></div>
+          <span class="wpc-hub-section-mark" aria-hidden="true">04</span>
+        </div>
+        <ul class="wpc-hub-recent">
+          <li><span>Homepage Hero & Pricing</span><time>Today</time></li>
+          <li><span>Q4 Product Launch Announcement</span><time>2 days ago</time></li>
+          <li><span>Privacy Policy & Terms</span><time>Nov 18, 2026</time></li>
+          <li><span>Contact & Booking Page</span><time>Nov 12, 2026</time></li>
+        </ul>
+      </section>
+
+      <section class="wpc-hub-card wpc-hub-support">
+        <div>
+          <p class="wpc-hub-section-label">WE’RE HERE TO HELP</p>
+          <h2>Need a hand?</h2>
+          <p>Contact Acme Digital Agency and we’ll help you out.</p>
+          <div class="wpc-hub-care-pills">
+            <span class="wpc-hub-pill">🔒 SSL Active</span>
+            <span class="wpc-hub-pill">WP 6.7</span>
+            <span class="wpc-hub-pill">PHP 8.3</span>
+          </div>
+        </div>
+        <div class="wpc-hub-support-actions">
+          <button type="button" class="wpc-hub-copy-diag" data-diag="Site: https://client-website.com/\nWordPress: 6.7\nPHP: 8.3\nSSL: Active">Copy site info</button>
+          <a class="wpc-hub-button" href="mailto:support@example.com">Contact support<span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="docs-section" id="docs">
+    <h2>Documentation & Architecture</h2>
+    <div class="docs-grid">
+      <div class="doc-card"><h3>1. Installation</h3><p>Upload <code>wp-client-hub</code> to <code>/wp-content/plugins/</code>, activate, and your <code>/client-hub/</code> page + <code>wpc_client</code> role are created automatically.</p></div>
+      <div class="doc-card"><h3>2. Security Model</h3><p>Zero telemetry, zero external API calls. Every quick link and WooCommerce stat is gated by <code>current_user_can()</code>.</p></div>
+      <div class="doc-card"><h3>3. Agency White-Labeling</h3><p>Set your agency logo, accent color, custom guides, and support links from <strong>WP Client Hub</strong> in wp-admin.</p></div>
+      <div class="doc-card"><h3>4. v2.0.0 Upgrades</h3><p>Includes Light/Dark mode, live guide search, SSL/WP/PHP care-plan pills, and 1-click diagnostics copy.</p></div>
+    </div>
+  </section>
+
+  <script src="/public/js/dashboard.js"></script>
+  <script>
+    document.getElementById('accentPicker').addEventListener('input', function (e) {
+      document.getElementById('demoHub').style.setProperty('--wpc-accent', e.target.value);
+    });
+  </script>
+</body>
+</html>
