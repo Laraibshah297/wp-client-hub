@@ -16,7 +16,6 @@ final class Dashboard {
 			$post = get_queried_object();
 			if ( $post instanceof \WP_Post && has_shortcode( $post->post_content, 'wpc_client_hub' ) ) {
 				wp_enqueue_style( 'wpc-hub-dashboard' );
-		wp_enqueue_script( 'wpc-hub-dashboard' );
 				wp_enqueue_script( 'wpc-hub-dashboard' );
 			}
 		}
